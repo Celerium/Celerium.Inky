@@ -230,25 +230,15 @@ $Teams = Get-InkyTeam -AllResults
 $Teams.teams | Select-Object team_id, kind, team_label
 ```
 
-### Upgrading from 1.x
-
-Version 2.0.0 aligns the module with the other Celerium modules. The function names, parameters, & output are unchanged, but:
-
-- Every write function (`New-`, `Set-`, `Remove-`) now has a `ConfirmImpact` of `High` (several were `Medium`), so PowerShell asks for confirmation by default. Add `-Confirm:$false` to unattended scripts that change data
-- Rate limited write requests (POST, PATCH, DELETE) are no longer retried, only GET requests are retried
-- The `INKY_BASE_URI`, `INKY_API_KEY`, & `INKY_PLATFORM_SECRET` environment variables are loaded when the module is imported & take precedence over a saved configuration file
-- The documentation categories `Allow-List`, `Block-List`, & `Reported-Mail` are now `AllowList`, `BlockList`, & `ReportedMail`, so their GitHub Pages links changed (such as `.../site/AllowList/Get-InkyAllowList.html`)
-- The manifest exports an explicit list of functions & aliases & no variables
-
 ### Development
 
 The module is built from the files in this repository with the scripts in the [build](https://github.com/Celerium/Celerium.Inky/tree/main/build) folder. The same steps are run by the GitHub Actions workflows in [.github/workflows](https://github.com/Celerium/Celerium.Inky/tree/main/.github/workflows).
 
 ```posh
 ./build/Install-Prerequisites.ps1
-./build/Invoke-PesterTests.ps1 -Version 2.0.0 -BuildTarget notBuilt
-./build/Invoke-ModuleBuild.ps1 -Version 2.0.0
-./build/Invoke-PesterTests.ps1 -Version 2.0.0 -BuildTarget built
+./build/Invoke-PesterTests.ps1 -Version 1.0.0 -BuildTarget notBuilt
+./build/Invoke-ModuleBuild.ps1 -Version 1.0.0
+./build/Invoke-PesterTests.ps1 -Version 1.0.0 -BuildTarget built
 ./build/Invoke-HelpContent.ps1
 ```
 
@@ -259,7 +249,7 @@ The public functions are written by hand. To support a newer version of the API,
 ```posh
 $env:INKY_API_KEY   = 'your-api-key'
 $env:INKY_BASE_URI  = 'https://api.inkyphishfence.com'  # Optional
-./build/Invoke-PesterTests.ps1 -Version 2.0.0 -BuildTarget built -IncludeTag Live -ExcludeTag Online
+./build/Invoke-PesterTests.ps1 -Version 1.0.0 -BuildTarget built -IncludeTag Live -ExcludeTag Online
 ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
